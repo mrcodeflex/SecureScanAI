@@ -48,6 +48,8 @@ jobs:
           echo "Flutter project directory: $dir"
 
       - name: Set up Java 21
+        # Android lint (used by Gradle's lintVitalAnalyzeRelease) calls List.removeLast(), which exists only in Java 21+.
+        # With Java 17 the release build crashes with "NoSuchMethodError: java.util.List.removeLast()".
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
